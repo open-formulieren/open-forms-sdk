@@ -9,6 +9,7 @@ import {START_FORM_QUERY_PARAM} from '@/components/constants';
 import type {Form} from '@/data/forms';
 import messagesNL from '@/i18n/compiled/nl.json';
 import {FUTURE_FLAGS} from '@/routes';
+import {sleep} from '@/utils';
 
 import LoginOptions from './index';
 
@@ -159,4 +160,53 @@ test('Login URL contains representeeRef parameter', async () => {
   await expect.element(loginLink).toBeVisible();
   const loginUrl = new URL(loginLink.element().getAttribute('href')!);
   expect(loginUrl.searchParams.get('representeeRef')).toBe('foo');
+});
+
+test('Buttons are disabled when starting the form', async () => {
+  const form = buildForm({
+    loginRequired: false,
+    loginOptions: [
+      {
+        identifier: 'digid',
+        label: 'DigiD',
+        url: '#',
+        logo: {
+          title: 'DigiD simulatie',
+          imageSrc: './digid.png',
+          href: 'https://www.digid.nl/',
+          appearance: 'dark',
+        },
+        isForGemachtigde: false,
+        visible: true,
+      },
+      {
+        identifier: 'digid_machtigen',
+        label: 'DigiD Machtigen',
+        url: '#',
+        logo: {
+          title: 'DigiD Machtigen',
+          imageSrc: './digid.png',
+          href: 'https://www.digid.nl/',
+          appearance: 'dark',
+        },
+        isForGemachtigde: true,
+        visible: true,
+      },
+    ],
+    cosignLoginOptions: [],
+  });
+  const onFormStart = async () => await sleep(500);
+
+  const screen = await render(<Wrapper form={form} onFormStart={onFormStart} />);
+
+  const startButton = screen.getByRole('button');
+  await startButton.click();
+
+  await expect.element(startButton).toBeDisabled();
+  await expect
+    .element(screen.getByRole('link', {name: 'Inloggen met DigiD', exact: true}))
+    .toBeDisabled();
+  await expect
+    .element(screen.getByRole('link', {name: 'Inloggen met DigiD Machtigen', exact: true}))
+    .toBeDisabled();
 });
