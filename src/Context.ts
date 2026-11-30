@@ -48,6 +48,7 @@ const FormContext = React.createContext<Form>({
     content: '',
     image: null,
   },
+  showProductDetails: false,
 });
 FormContext.displayName = 'FormContext';
 
