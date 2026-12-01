@@ -1,4 +1,5 @@
-import {Icon, LinkButton} from '@utrecht/component-library-react';
+import {LinkButton} from '@open-formulieren/formio-renderer';
+import {Icon} from '@utrecht/component-library-react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
 import FAIcon from '@/components/FAIcon';

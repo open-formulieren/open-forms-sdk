@@ -1,7 +1,7 @@
-import {LoadingIndicator} from '@open-formulieren/formio-renderer';
+import {LinkButton, LoadingIndicator} from '@open-formulieren/formio-renderer';
 import type {SupportedLocales} from '@open-formulieren/types';
 import {ButtonGroup} from '@utrecht/button-group-react';
-import {Heading, LinkButton} from '@utrecht/component-library-react';
+import {Heading} from '@utrecht/component-library-react';
 import {Fragment, useContext, useId, useState} from 'react';
 import {FormattedMessage, type MessageDescriptor, defineMessage, useIntl} from 'react-intl';
 import {useAsync} from 'react-use';
