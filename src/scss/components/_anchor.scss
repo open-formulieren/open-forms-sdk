@@ -38,3 +38,16 @@
     }
   }
 }
+
+/**
+ * Extensions of the utrecht-button-link component with OF-specific styles.
+ */
+.utrecht-button-link {
+  @include bem.modifier('placeholder') {
+    &[aria-disabled='true']:hover {
+      background-color: var(--utrecht-button-disabled-background-color);
+      border-color: var(--utrecht-button-disabled-background-color);
+      color: var(--utrecht-button-disabled-color);
+    }
+  }
+}

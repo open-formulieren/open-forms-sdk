@@ -19,6 +19,7 @@ export interface LoginOptionsDisplayProps {
   loginAsGemachtigdeOptions: FormattedLoginOption[];
   cosignLoginOptions?: FormattedLoginOption[];
   isolateCosignOptions?: boolean;
+  disableLoginOptions?: boolean;
 }
 
 const LoginOptionsDisplay: React.FC<LoginOptionsDisplayProps> = ({
@@ -26,12 +27,13 @@ const LoginOptionsDisplay: React.FC<LoginOptionsDisplayProps> = ({
   loginAsGemachtigdeOptions,
   cosignLoginOptions = [],
   isolateCosignOptions = true,
+  disableLoginOptions = false,
 }) => (
   <div className={getBEMClassName('login-options')}>
     {loginAsYourselfOptions.length > 0 && (
       <div className={getBEMClassName('login-options__list')}>
         {loginAsYourselfOptions.map(option => (
-          <LoginButton key={option.identifier} option={option} />
+          <LoginButton key={option.identifier} option={option} isDisabled={disableLoginOptions} />
         ))}
       </div>
     )}
@@ -46,7 +48,7 @@ const LoginOptionsDisplay: React.FC<LoginOptionsDisplayProps> = ({
 
         <div className={getBEMClassName('login-options__list')}>
           {loginAsGemachtigdeOptions.map(option => (
-            <LoginButton key={option.identifier} option={option} />
+            <LoginButton key={option.identifier} option={option} isDisabled={disableLoginOptions} />
           ))}
         </div>
       </>
@@ -73,7 +75,7 @@ const LoginOptionsDisplay: React.FC<LoginOptionsDisplayProps> = ({
 
         <div className={getBEMClassName('login-options__list')}>
           {cosignLoginOptions.map(option => (
-            <LoginButton key={option.identifier} option={option} />
+            <LoginButton key={option.identifier} option={option} isDisabled={disableLoginOptions} />
           ))}
         </div>
       </div>

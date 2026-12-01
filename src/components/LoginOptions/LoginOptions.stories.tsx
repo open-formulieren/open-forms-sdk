@@ -191,7 +191,7 @@ export const Functional: Story = {
   },
   play: async ({args, canvasElement}) => {
     const canvas = within(canvasElement);
-    const anonymousStartButton = await canvas.getByRole('button');
+    const anonymousStartButton = canvas.getByRole('button');
     await userEvent.click(anonymousStartButton);
     await waitFor(() => expect(args.onFormStart).toHaveBeenCalled());
   },
@@ -349,5 +349,53 @@ export const VisibleWithAuthVisible: Story = {
     config: {
       authAllVisible: true,
     },
+  },
+};
+
+export const DisableOptionsWhenStartingForm: Story = {
+  args: {
+    onFormStart: () => new Promise(() => {}),
+    form: buildForm({
+      loginRequired: false,
+      loginOptions: [
+        {
+          identifier: 'digid',
+          label: 'DigiD',
+          url: '#',
+          logo: {
+            title: 'DigiD simulatie',
+            imageSrc: './digid.png',
+            href: 'https://www.digid.nl/',
+            appearance: 'dark',
+          },
+          isForGemachtigde: false,
+          visible: true,
+        },
+        {
+          identifier: 'digid_machtigen',
+          label: 'DigiD Machtigen',
+          url: '#',
+          logo: {
+            title: 'DigiD Machtigen',
+            imageSrc: './digid.png',
+            href: 'https://www.digid.nl/',
+            appearance: 'dark',
+          },
+          isForGemachtigde: true,
+          visible: true,
+        },
+      ],
+      cosignLoginOptions: [],
+    }),
+  },
+  parameters: {
+    literals: {
+      beginText: 'Begin form (anonymous)',
+    },
+  },
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement);
+    const anonymousStartButton = canvas.getByRole('button');
+    await userEvent.click(anonymousStartButton);
   },
 };
