@@ -1,5 +1,6 @@
+import {LinkButton} from '@open-formulieren/formio-renderer';
 import {ButtonGroup} from '@utrecht/button-group-react';
-import {Icon, LinkButton} from '@utrecht/component-library-react';
+import {Icon} from '@utrecht/component-library-react';
 
 import AbortButton from '@/components/AbortButton';
 import FAIcon from '@/components/FAIcon';
