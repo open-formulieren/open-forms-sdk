@@ -116,6 +116,7 @@ const getDataKeys = (data: JSONObject | JSONValue[]): string[] => {
 interface CheckBackendStepLogic {
   scheduleLogicCheck: () => void;
   inProgress: boolean;
+  isScheduled: boolean;
 }
 
 /**
@@ -140,6 +141,7 @@ export const useCheckBackendStepLogic = (
   const timerRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const [inProgress, setInProgress] = useState<boolean>(false);
+  const [isScheduled, setIsScheduled] = useState<boolean>(false);
 
   const scheduleLogicCheck = () => {
     // cancel any newly pending/scheduled logic checks
@@ -147,6 +149,7 @@ export const useCheckBackendStepLogic = (
       clearTimeout(timerRef.current);
       timerRef.current = null;
     }
+    setIsScheduled(true);
 
     // schedule a logic check in `debounce_ms`
     timerRef.current = window.setTimeout(async () => {
@@ -177,6 +180,7 @@ export const useCheckBackendStepLogic = (
       }
 
       setInProgress(false);
+      setIsScheduled(false);
     }, debounce_ms);
   };
 
@@ -184,6 +188,7 @@ export const useCheckBackendStepLogic = (
   useEffect(() => {
     return () => {
       setInProgress(false);
+      setIsScheduled(false);
       // cancel any in-flight logic checks
       if (abortRef.current) abortRef.current.abort();
       // cancel any newly pending/scheduled logic checks
@@ -191,7 +196,7 @@ export const useCheckBackendStepLogic = (
     };
   }, []);
 
-  return {scheduleLogicCheck, inProgress};
+  return {scheduleLogicCheck, inProgress, isScheduled};
 };
 
 /**

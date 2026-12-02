@@ -121,11 +121,11 @@ const FormStepNewRenderer: React.FC = () => {
       formRef.current?.updateErrors(errorsObj);
     }
   };
-  const {scheduleLogicCheck, inProgress: logicCheckInProgress} = useCheckBackendStepLogic(
-    sparseStep.url,
-    valuesRef,
-    onLogicCheckResult
-  );
+  const {
+    scheduleLogicCheck,
+    inProgress: logicCheckInProgress,
+    isScheduled: logicCheckIsScheduled,
+  } = useCheckBackendStepLogic(sparseStep.url, valuesRef, onLogicCheckResult);
 
   if (state.error) throw state.error;
   const step = state.value;
@@ -235,6 +235,7 @@ const FormStepNewRenderer: React.FC = () => {
               submissionAllowed={submission.submissionAllowed}
               isLastStep={isLastStep}
               isCheckingLogic={logicCheckInProgress}
+              logicCheckIsScheduled={logicCheckIsScheduled}
               stepSubmissionAllowed={stepSubmissionAllowed}
               onFormSave={
                 form.suspensionAllowed
