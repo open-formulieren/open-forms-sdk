@@ -12,6 +12,7 @@ interface FormStepNavigationProps extends Pick<
   submissionAllowed: Submission['submissionAllowed'];
   isLastStep: boolean;
   isCheckingLogic: boolean;
+  logicCheckIsScheduled: boolean;
   stepSubmissionAllowed: boolean;
 }
 
@@ -20,6 +21,7 @@ const FormStepNavigation: React.FC<FormStepNavigationProps> = ({
   stepSubmissionAllowed,
   isLastStep,
   isCheckingLogic,
+  logicCheckIsScheduled,
   onFormSave,
   previousPage,
   isAuthenticated,
@@ -32,7 +34,13 @@ const FormStepNavigation: React.FC<FormStepNavigationProps> = ({
       submitButton={
         <StepSubmitButton
           canSubmitForm={submissionAllowed}
-          canSubmitStep={stepSubmissionAllowed && isValid && !isValidating && !isSubmitting}
+          canSubmitStep={
+            stepSubmissionAllowed &&
+            isValid &&
+            !isValidating &&
+            !isSubmitting &&
+            !logicCheckIsScheduled
+          }
           isLastStep={isLastStep}
           isCheckingLogic={isCheckingLogic || isSubmitting}
         />

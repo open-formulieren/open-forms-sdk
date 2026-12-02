@@ -257,3 +257,83 @@ test('form field value assignment from backend logic resets validation errors', 
     .element(screen.getByRole('button', {name: 'Next'}))
     .not.toHaveAttribute('aria-disabled', 'true');
 });
+
+// gh-6936 regression
+test('Disable next button while waiting for backend logic evaluation', async () => {
+  const formData = buildForm({
+    steps: [
+      {
+        uuid: '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
+        slug: 'step-1',
+        formDefinition: 'Step 1',
+        index: 0,
+        literals: {
+          previousText: {resolved: 'Previous', value: ''},
+          saveText: {resolved: 'Save', value: ''},
+          nextText: {resolved: 'Next', value: ''},
+        },
+        url: `${BASE_URL}forms/mock/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
+      },
+    ],
+  });
+  const submission = buildSubmission({
+    steps: [
+      {
+        id: '6ca342af-86c7-451c-a19f-65050b2eee5c',
+        name: 'Step 1',
+        url: `${BASE_URL}submissions/458b29ae-5baa-4132-a0d7-8c7071b8152a/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
+        formStep: `${BASE_URL}forms/mock/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
+        defaultIsApplicable: true,
+        isApplicable: true,
+        completed: false,
+        canSubmit: true,
+      },
+    ],
+  });
+  const submissionStep = buildSubmissionStep({
+    components: [
+      {
+        id: 'textfield',
+        type: 'textfield',
+        key: 'textfield',
+        label: 'Textfield',
+      },
+    ],
+    formStepUuid: '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
+    requireBackendLogicEvaluation: true,
+    logicRules: [],
+  });
+
+  mswWorker.use(
+    mockAnalyticsToolConfigGet(),
+    mockPingGet(),
+    mockSubmissionPost(submission),
+    mockSubmissionGet(submission),
+    mockSubmissionStepGet(submissionStep),
+    mockSubmissionCheckLogicPost(submission, {...submissionStep, data: {}}, 500)
+  );
+
+  const screen = await render(<Wrap form={formData} />);
+  await screen.getByRole('button', {name: 'Begin'}).click();
+  await expect.element(screen.getByRole('heading', {name: 'Step 1'})).toBeVisible();
+
+  // Sanity check, the Next button starts available.
+  await expect
+    .element(screen.getByRole('button', {name: 'Next'}))
+    .not.toHaveAttribute('aria-disabled', 'true');
+
+  // Schedule a logic check, which will disable the Next button.
+  await screen.getByLabelText('Textfield').click();
+  await userEvent.keyboard('Hello');
+  await expect
+    .element(screen.getByRole('button', {name: 'Next'}))
+    .toHaveAttribute('aria-disabled', 'true');
+
+  // Once logic check is actually performed a loader is put in the screen, which will be
+  // removed once the logic check resolves. At that point, the Next button is available
+  // again.
+  await expect.element(screen.getByRole('status')).toBeVisible();
+  await expect
+    .element(screen.getByRole('button', {name: 'Next'}))
+    .not.toHaveAttribute('aria-disabled', 'true');
+});
