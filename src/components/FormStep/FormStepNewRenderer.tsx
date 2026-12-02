@@ -115,11 +115,11 @@ const FormStepNewRenderer: React.FC = () => {
       formRef.current?.updateErrors(errorsObj);
     }
   };
-  const {scheduleLogicCheck, inProgress: logicCheckInProgress} = useCheckBackendStepLogic(
-    sparseStep.url,
-    valuesRef,
-    onLogicCheckResult
-  );
+  const {
+    scheduleLogicCheck,
+    inProgress: logicCheckInProgress,
+    isScheduled: logicCheckIsScheduled,
+  } = useCheckBackendStepLogic(sparseStep.url, valuesRef, onLogicCheckResult);
 
   if (state.error) throw state.error;
   const step = state.value;
@@ -223,6 +223,7 @@ const FormStepNewRenderer: React.FC = () => {
               submissionAllowed={submission.submissionAllowed}
               isLastStep={isLastStep}
               isCheckingLogic={logicCheckInProgress}
+              logicCheckIsScheduled={logicCheckIsScheduled}
               stepSubmissionAllowed={stepSubmissionAllowed}
               onFormSave={
                 form.suspensionAllowed
@@ -264,6 +265,7 @@ interface FormStepNavigationProps extends Pick<
   submissionAllowed: Submission['submissionAllowed'];
   isLastStep: boolean;
   isCheckingLogic: boolean;
+  logicCheckIsScheduled: boolean;
   stepSubmissionAllowed: boolean;
 }
 
@@ -272,6 +274,7 @@ const FormStepNavigation: React.FC<FormStepNavigationProps> = ({
   stepSubmissionAllowed,
   isLastStep,
   isCheckingLogic,
+  logicCheckIsScheduled,
   onFormSave,
   previousPage,
   isAuthenticated,
@@ -283,7 +286,13 @@ const FormStepNavigation: React.FC<FormStepNavigationProps> = ({
       submitButton={
         <StepSubmitButton
           canSubmitForm={submissionAllowed}
-          canSubmitStep={stepSubmissionAllowed && isValid && !isValidating && !isSubmitting}
+          canSubmitStep={
+            stepSubmissionAllowed &&
+            isValid &&
+            !isValidating &&
+            !isSubmitting &&
+            !logicCheckIsScheduled
+          }
           isLastStep={isLastStep}
           isCheckingLogic={isCheckingLogic || isSubmitting}
         />

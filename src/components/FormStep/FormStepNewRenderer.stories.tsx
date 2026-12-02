@@ -452,14 +452,17 @@ export const BackendValidationError: Story = {
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement);
 
+    const submitButton = await canvas.findByRole('button', {name: 'Next'});
+
+    // Wait for the first check logic to have been performed
+    await waitFor(() => expect(submitButton).toHaveAttribute('aria-disabled', 'true'));
+    await waitFor(() => expect(submitButton).toHaveAttribute('aria-disabled', 'false'));
+
     // Once submitted and server side validation errors are displayed, the submit
     // button remains disabled until the input is corrected.
-    const submitButton = await canvas.findByRole('button', {name: 'Next'});
     await userEvent.click(submitButton);
     expect(await canvas.findByText('Server side validation error')).toBeVisible();
-    await waitFor(() => {
-      expect(submitButton).toHaveAttribute('aria-disabled', 'true');
-    });
+    await waitFor(() => expect(submitButton).toHaveAttribute('aria-disabled', 'true'));
 
     // check that modifying the input enables the submit button again
     const input = canvas.getByLabelText('Simple text field');
