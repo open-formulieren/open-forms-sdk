@@ -337,7 +337,10 @@ const ComponentValueDisplay: React.FC<DisplayProps<AnyComponentSchema, JSONValue
   value,
 }) => {
   const {type} = component;
-  const multiple = 'multiple' in component ? component.multiple : false;
+  let multiple = 'multiple' in component ? component.multiple : false;
+  if (component.type === 'file') {
+    multiple = component.validate?.maxLength !== 1;
+  }
 
   if (value == null) {
     return <EmptyDisplay />;
