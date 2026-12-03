@@ -174,7 +174,7 @@ const FileDisplay: React.FC<DisplayProps<FileComponentSchema, FileUploadData>> =
 
   // Normalize in case we get an array for a single value, which is what Formio actually
   // does.
-  if (!component.multiple && Array.isArray(value)) {
+  if (component.validate?.maxLength === 1 && Array.isArray(value)) {
     value = value[0] as FileUploadData;
   }
 

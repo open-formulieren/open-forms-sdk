@@ -44,9 +44,8 @@ const EMPTY_FIELDS: StepSummaryData['data'] = [
       key: 'uploadFile',
       type: 'file',
       label: 'Upload File',
-      multiple: false,
+      validate: {maxLength: 1},
       file: {name: '', type: [], allowedTypesLabels: []},
-      filePattern: '*/*',
     },
   },
   {
@@ -57,9 +56,8 @@ const EMPTY_FIELDS: StepSummaryData['data'] = [
       key: 'uploadFileMultiple',
       type: 'file',
       label: 'Upload File Multiple',
-      multiple: true,
+      validate: {maxLength: null},
       file: {name: '', type: [], allowedTypesLabels: []},
-      filePattern: '*/*',
     },
   },
   {
@@ -70,9 +68,8 @@ const EMPTY_FIELDS: StepSummaryData['data'] = [
       key: 'uploadFile1',
       type: 'file',
       label: 'Upload File',
-      multiple: true,
+      validate: {maxLength: null},
       file: {name: '', type: [], allowedTypesLabels: []},
-      filePattern: '*/*',
     },
   },
   {
