@@ -111,6 +111,8 @@ const LanguageSelection: React.FC = () => {
               lang={lang}
               aria-label={label}
               onClick={() => onLanguageChange(lang)}
+              // @ts-expect-error this property exists on the component from @utrecht/component-library-react
+              // but our type hints are a bit funky
               inline
             >
               {textContent}
