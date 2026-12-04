@@ -2,6 +2,27 @@
 SDK Changelog
 =============
 
+4.1.0-alpha.3 (2026-12-04)
+==========================
+
+Fourth preview release of the upcoming 4.1.0 version.
+
+Bugfixes
+--------
+
+* [#3627] Fixed "multiple" file upload component not displaying values correctly.
+* [#6919] Fixed being able to complete a submission multiple times and use form
+  navigation buttons during submission completion, which could lead to the same
+  submission being registered multiple times.
+* [#6890] Fixed links to external pages in WYSIWYG content not opening in another
+  tab/window.
+
+Project maintenance
+-------------------
+
+* Upgraded ``@open-formulieren/formio-renderer`` to the 3.0.0-alpha.8 release.
+* Upgraded ``@open-formulieren/types`` to the 2.0.0-alpha.0 release.
+
 4.0.5 (2026-11-24)
 ==================
 
@@ -13,7 +34,7 @@ Bugfix release.
 
 * [#6919] Fixed being able to complete a submission multiple times and use form
   navigation buttons during submission completion, which could lead to the same
-  submission being registerd multiple times.
+  submission being registered multiple times.
 * [#6890] Fixed links to external pages in WYSIWYG content not opening in another
   tab/window.
 * [#6903] Fixed broken CI builds due to Github's new Ubuntu version rollout.
@@ -29,7 +50,7 @@ Bugfix release.
 
 * [#6919] Fixed being able to complete a submission multiple times and use form
   navigation buttons during submission completion, which could lead to the same
-  submission being registerd multiple times.
+  submission being registered multiple times.
 * [#6890] Fixed links to external pages in WYSIWYG content not opening in another
   tab/window.
 * [#6903] Fixed broken CI builds due to Github's new Ubuntu version rollout.
