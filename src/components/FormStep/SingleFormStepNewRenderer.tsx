@@ -240,6 +240,7 @@ const SingleFormStepNewRenderer: React.FC = () => {
               // for now the logic call is not made, see if there is a case where this
               // would be needed
               isCheckingLogic={false}
+              logicCheckIsScheduled={false}
               previousPage={undefined}
               isAuthenticated={false}
               onDestroySession={onDestroySession}
