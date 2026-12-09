@@ -67,8 +67,10 @@ describe('The product selection step', () => {
     expect(dropdowns).toHaveLength(1);
     await dropdowns[0].click();
     await userEvent.keyboard('[ArrowDown]');
-    await expect.element(screen.getByText('Paspoort aanvraag')).toBeVisible();
-    await expect.element(screen.getByText('Rijbewijs aanvraag (Drivers license)')).toBeVisible();
+    await expect.element(screen.getByRole('option', {name: 'Paspoort aanvraag'})).toBeVisible();
+    await expect
+      .element(screen.getByRole('option', {name: 'Rijbewijs aanvraag (Drivers license)'}))
+      .toBeVisible();
   });
 
   test('limits the second product choices based on first choosen product', async () => {
@@ -81,7 +83,7 @@ describe('The product selection step', () => {
     expect(dropdowns).toHaveLength(1);
     await dropdowns[0].click();
     await userEvent.keyboard('[ArrowDown]');
-    await screen.getByText('Rijbewijs aanvraag (Drivers license)').click();
+    await screen.getByRole('option', {name: 'Rijbewijs aanvraag (Drivers license)'}).click();
 
     const addButton = screen.getByRole('button', {name: 'Add another product'});
     await addButton.click();
@@ -91,7 +93,7 @@ describe('The product selection step', () => {
     const secondDropdown = updatedDropdowns[1];
     await secondDropdown.click();
     await userEvent.keyboard('[ArrowDown]');
-    await expect.element(screen.getByText('Paspoort aanvraag')).toBeVisible();
+    await expect.element(screen.getByRole('option', {name: 'Paspoort aanvraag'})).toBeVisible();
     await expect
       .element(screen.getByText('Not available with drivers license'))
       .not.toBeInTheDocument();
