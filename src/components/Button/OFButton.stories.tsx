@@ -1,12 +1,11 @@
 import {
   Button,
+  LinkButton,
   PrimaryActionButton,
   SecondaryActionButton,
   SubtleButton,
 } from '@open-formulieren/formio-renderer';
 import type {Meta, StoryObj} from '@storybook/react-vite';
-// TODO: wrap and blocklist in formio-renderer for disabled state
-import {LinkButton} from '@utrecht/component-library-react';
 
 import FAIcon from '../FAIcon';
 
