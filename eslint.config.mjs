@@ -35,6 +35,7 @@ const config = defineConfig([
                 'Button',
                 'SecondaryActionButton',
                 'SubtleButton',
+                'LinkButton',
               ],
               message: 'Use Button (variants) from `@open-formulieren/formio-renderer` instead.',
             },
