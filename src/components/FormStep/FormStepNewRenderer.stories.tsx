@@ -15,6 +15,7 @@ import {
   mockSubmissionStepPut,
 } from '@/api-mocks/submissions';
 import SubmissionProvider, {type SubmissionContextType} from '@/components/SubmissionProvider';
+import {IsFormDesigner} from '@/headers';
 import {withForm} from '@/sb-decorators';
 import {sleep} from '@/utils';
 
@@ -125,6 +126,7 @@ export default {
       removeSubmissionId: fn(),
     } satisfies SubmissionContextType,
   },
+  beforeEach: [() => IsFormDesigner.setValue(false)],
 } satisfies Meta<typeof FormStepNewRenderer>;
 
 type Story = StoryObj<typeof FormStepNewRenderer>;
@@ -785,5 +787,55 @@ export const HelpDialogEnabledWithImage: Story = {
     expect(helpButton).toBeVisible();
 
     await userEvent.click(helpButton);
+  },
+};
+
+export const NonApplicableStep: Story = {
+  parameters: {
+    msw: {
+      handlers: {
+        submission: mockSubmissionGet(DEFAULT_SUBMISSION),
+        submissionStep: [
+          mockSubmissionStepGet({
+            ...DEFAULT_SUBMISSION_STEP_DETAIL_BODY,
+            // override the id to ensure it matches the non-applicable step of the default submission
+            formStepUuid: '98980oi8-e5a4-4abf-b64a-76j3j3ki897',
+          }),
+        ],
+      },
+    },
+  },
+
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement);
+    expect(
+      await canvas.findByText('This step is not applicable and can therefore not be filled in.')
+    ).toBeVisible();
+  },
+};
+
+export const NonApplicableStepFormDesigner: Story = {
+  parameters: {
+    msw: {
+      handlers: {
+        submission: mockSubmissionGet(DEFAULT_SUBMISSION),
+        submissionStep: [
+          mockSubmissionStepGet(
+            {
+              ...DEFAULT_SUBMISSION_STEP_DETAIL_BODY,
+              // override the id to ensure it matches the non-applicable step of the default submission
+              formStepUuid: '98980oi8-e5a4-4abf-b64a-76j3j3ki897',
+            },
+            undefined,
+            {'X-Is-Form-Designer': 'true'}
+          ),
+        ],
+      },
+    },
+  },
+
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement);
+    expect(await canvas.findByLabelText('Simple text field')).toBeVisible();
   },
 };
