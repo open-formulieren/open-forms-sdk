@@ -18,7 +18,7 @@ const SUBMISSION_DETAILS = {
   initialDataReference: '',
   steps: [
     {
-      id: '6ca342af-86c7-451c-a19f-65050b2eee5c',
+      id: '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
       name: 'Step 1',
       url: `${BASE_URL}submissions/458b29ae-5baa-4132-a0d7-8c7071b8152a/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
       formStep: `${BASE_URL}forms/mock/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
@@ -28,7 +28,7 @@ const SUBMISSION_DETAILS = {
       canSubmit: true,
     },
     {
-      id: 'a0ff2cfe-e59a-4881-88de-e1b0a76af8d3',
+      id: '98980oi8-e5a4-4abf-b64a-76j3j3ki897',
       name: 'Step 2',
       url: `${BASE_URL}submissions/458b29ae-5baa-4132-a0d7-8c7071b8152a/steps/98980oi8-e5a4-4abf-b64a-76j3j3ki897`,
       formStep: `${BASE_URL}forms/mock/steps/98980oi8-e5a4-4abf-b64a-76j3j3ki897`,
@@ -167,14 +167,15 @@ export const buildSubmissionStep = ({
 
 export const mockSubmissionStepGet = (
   stepDetails: SubmissionStep | undefined = SUBMISSION_STEP_DETAILS,
-  stepDetailsMap?: Record<string, SubmissionStep>
+  stepDetailsMap?: Record<string, SubmissionStep>,
+  headers: Record<string, string> = {}
 ) =>
   http.get<{uuid: string; stepUuid: string}>(
     `${BASE_URL}submissions/:uuid/steps/:stepUuid`,
     ({params}) => {
       const {stepUuid} = params;
       const stepDetailsResponse = stepDetailsMap ? stepDetailsMap[stepUuid] : stepDetails;
-      return HttpResponse.json(stepDetailsResponse, {status: 200});
+      return HttpResponse.json(stepDetailsResponse, {status: 200, headers});
     }
   );
 
