@@ -18,7 +18,7 @@ const SUBMISSION_DETAILS = {
   initialDataReference: '',
   steps: [
     {
-      id: '6ca342af-86c7-451c-a19f-65050b2eee5c',
+      id: '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
       name: 'Step 1',
       url: `${BASE_URL}submissions/458b29ae-5baa-4132-a0d7-8c7071b8152a/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
       formStep: `${BASE_URL}forms/mock/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
@@ -28,7 +28,7 @@ const SUBMISSION_DETAILS = {
       canSubmit: true,
     },
     {
-      id: 'a0ff2cfe-e59a-4881-88de-e1b0a76af8d3',
+      id: '98980oi8-e5a4-4abf-b64a-76j3j3ki897',
       name: 'Step 2',
       url: `${BASE_URL}submissions/458b29ae-5baa-4132-a0d7-8c7071b8152a/steps/98980oi8-e5a4-4abf-b64a-76j3j3ki897`,
       formStep: `${BASE_URL}forms/mock/steps/98980oi8-e5a4-4abf-b64a-76j3j3ki897`,
@@ -58,7 +58,7 @@ export const SINGLE_STEP_SUBMISSION_DETAILS = {
       id: '9cceb61c-9626-4a54-8168-b0199d48b512',
       name: 'Step 1',
       url: `${BASE_URL}submissions/8aa254e2-49ec-4ad0-b58f-5c1e743b2796/steps/9cceb61c-9626-4a54-8168-b0199d48b512`,
-      formStep: `${BASE_URL}forms/mock/steps/3ad1734b-d095-4da0-8b7e-9f6900ffda17`,
+      formStep: `${BASE_URL}forms/mock/steps/9cceb61c-9626-4a54-8168-b0199d48b512`,
       defaultIsApplicable: true,
       isApplicable: true,
       completed: false,
@@ -90,7 +90,7 @@ export const DEFAULT_FORMIO_CONFIGURATION: FormioConfiguration = {
 const SUBMISSION_STEP_DETAILS = {
   id: '58aad9c3-29c7-4568-9047-3ac7ceb0f0ff',
   slug: 'step-1',
-  formStepUuid: 'f31e0bbb-0ad9-4dde-bb2c-9360c606f980',
+  formStepUuid: '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
   configuration: DEFAULT_FORMIO_CONFIGURATION,
   defaultConfiguration: null,
   requireBackendLogicEvaluation: true,
@@ -101,9 +101,9 @@ const SUBMISSION_STEP_DETAILS = {
 
 // mock for /api/v2/submissions/{submission_uuid}/steps/{step_uuid} in single step form
 export const SINGLE_STEP_SUBMISSION_STEP_DETAILS = {
-  id: '9cceb61c-9626-4a54-8168-b0199d48b512',
+  id: '3ad1734b-d095-4da0-8b7e-9f6900ffda17',
   slug: 'step-1',
-  formStepUuid: '3ad1734b-d095-4da0-8b7e-9f6900ffda17',
+  formStepUuid: '9cceb61c-9626-4a54-8168-b0199d48b512',
   configuration: DEFAULT_FORMIO_CONFIGURATION,
   defaultConfiguration: null,
   requireBackendLogicEvaluation: false,
@@ -147,7 +147,7 @@ export const buildSubmissionStep = ({
   components = SUBMISSION_STEP_DETAILS.configuration.components,
   data = null,
   canSubmit = true,
-  formStepUuid = 'f31e0bbb-0ad9-4dde-bb2c-9360c606f980',
+  formStepUuid = '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
   requireBackendLogicEvaluation = true,
   logicRules = [],
 }: BuildSubmissionStepOpts): SubmissionStep => {
@@ -167,14 +167,15 @@ export const buildSubmissionStep = ({
 
 export const mockSubmissionStepGet = (
   stepDetails: SubmissionStep | undefined = SUBMISSION_STEP_DETAILS,
-  stepDetailsMap?: Record<string, SubmissionStep>
+  stepDetailsMap?: Record<string, SubmissionStep>,
+  headers: Record<string, string> = {}
 ) =>
   http.get<{uuid: string; stepUuid: string}>(
     `${BASE_URL}submissions/:uuid/steps/:stepUuid`,
     ({params}) => {
       const {stepUuid} = params;
       const stepDetailsResponse = stepDetailsMap ? stepDetailsMap[stepUuid] : stepDetails;
-      return HttpResponse.json(stepDetailsResponse, {status: 200});
+      return HttpResponse.json(stepDetailsResponse, {status: 200, headers});
     }
   );
 
