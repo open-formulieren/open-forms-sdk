@@ -3,11 +3,13 @@ import type {FormStateRef} from '@open-formulieren/formio-renderer/components/Fo
 import type {AnyComponentSchema, JSONObject} from '@open-formulieren/types';
 import isEqual from 'fast-deep-equal';
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {FormattedMessage} from 'react-intl';
 import {useNavigate, useNavigation} from 'react-router';
 
 import {get} from '@/api';
 import {useDebugContext} from '@/components/AppDebug';
 import {CardTitle} from '@/components/Card';
+import ErrorMessage from '@/components/Errors/ErrorMessage';
 import FormContainer from '@/components/FormContainer';
 import {LiteralsProvider} from '@/components/Literal';
 import PreviousLink from '@/components/PreviousLink';
@@ -16,6 +18,7 @@ import FormStepSaveModal from '@/components/modals/FormStepSaveModal';
 import {type SubmissionStep, saveStepData} from '@/data/submission-steps';
 import type {Submission} from '@/data/submissions';
 import {ValidationError} from '@/errors';
+import {IsFormDesigner} from '@/headers';
 import useFormContext from '@/hooks/useFormContext';
 import {useSession} from '@/hooks/useSession';
 import {useThrottledCallback} from '@/hooks/useThrottle';
@@ -171,6 +174,13 @@ const FormStepNewRenderer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
+  // Form designers are allowed to navigate between all steps, so don't show an error for them.
+  // Otherwise, look up the applicability of the step in the submission.
+  // If the nested step could not be found, assume it's applicable and render it normally.
+  const showNonApplicableStepError =
+    !IsFormDesigner.getValue() &&
+    !(submission.steps.find(s => s.id === step?.formStepUuid)?.isApplicable ?? true);
+
   return (
     <LiteralsProvider literals={formStep.literals}>
       <FormContainer mobileHeaderHidden>
@@ -189,7 +199,16 @@ const FormStepNewRenderer: React.FC = () => {
 
         {isLoading && <LoadingIndicator position="center" />}
 
-        {!isLoading && (
+        {!isLoading && showNonApplicableStepError && (
+          <ErrorMessage noScrollIntoView>
+            <FormattedMessage
+              description="Step not applicable error message"
+              defaultMessage="This step is not applicable and can therefore not be filled in."
+            />
+          </ErrorMessage>
+        )}
+
+        {!isLoading && !showNonApplicableStepError && (
           <FormioForm
             ref={formRef}
             components={components}
