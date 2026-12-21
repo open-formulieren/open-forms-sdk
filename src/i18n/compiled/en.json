@@ -1764,6 +1764,12 @@
       "value": "Your current location cannot be accessed"
     }
   ],
+  "OkijAf": [
+    {
+      "type": 0,
+      "value": "This step is not applicable, so it cannot be filled in."
+    }
+  ],
   "Op4orj": [
     {
       "type": 0,
@@ -2708,12 +2714,6 @@
     {
       "type": 0,
       "value": "."
-    }
-  ],
-  "dFTtOX": [
-    {
-      "type": 0,
-      "value": "Back to form start"
     }
   ],
   "dNGw+S": [
@@ -3962,6 +3962,12 @@
     {
       "type": 0,
       "value": "Remove partner details"
+    }
+  ],
+  "yf/OJV": [
+    {
+      "type": 0,
+      "value": "Back to form start"
     }
   ],
   "yjCrXX": [

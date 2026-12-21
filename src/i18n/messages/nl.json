@@ -398,6 +398,11 @@
     "description": "Payment page title",
     "originalDefault": "Payment"
   },
+  "OkijAf": {
+    "defaultMessage": "This step is not applicable, so it cannot be filled in.",
+    "description": "Step not applicable error message",
+    "originalDefault": "This step is not applicable, so it cannot be filled in."
+  },
   "P194bo": {
     "defaultMessage": "De ingevoerde waarde moet beginnen met \"{startsWith}\".",
     "description": "ZOD 'invalid_string' error message, with startsWith",
@@ -579,11 +584,6 @@
     "defaultMessage": "Het verplichte veld is niet ingevuld.",
     "description": "ZOD 'required' error message",
     "originalDefault": "The required field is not filled out."
-  },
-  "dFTtOX": {
-    "defaultMessage": "Terug naar begin",
-    "description": "return to form start link after 403",
-    "originalDefault": "Back to form start"
   },
   "eEC1P4": {
     "defaultMessage": "Veld ''{label}'': {error}",
@@ -877,6 +877,11 @@
     "defaultMessage": "Ongeldige letterlijke waarde, verwachtte {expected}.",
     "description": "ZOD 'invalid_literal' error message",
     "originalDefault": "Invalid literal value, expected {expected}."
+  },
+  "yf/OJV": {
+    "defaultMessage": "Terug naar begin",
+    "description": "return to form start link",
+    "originalDefault": "Back to form start"
   },
   "zkdWYe": {
     "defaultMessage": "Terug naar de website",
