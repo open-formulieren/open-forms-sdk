@@ -24,4 +24,16 @@
     --of-card-padding-inline-end: 15px;
     --of-card-padding-inline-start: 15px;
   }
+
+  // Remove in Open Forms 5.0
+  .openforms-summary-progress {
+    padding-block-start: var(
+      --of-summary-progress-mobile-padding-block-start,
+      var(--of-summary-progress-padding-block-start, 0px)
+    );
+    padding-block-end: var(
+      --of-summary-progress-mobile-padding-block-end,
+      var(--of-summary-progress-padding-block-end)
+    );
+  }
 }
