@@ -19,6 +19,8 @@
 
     --of-step-help-dialog-image-align-self: center;
 
+    --of-summary-header-row-gap: 8px;
+
     // don't full-width the help button on mobile (styles defined in renderer)
     .openforms-step-topnav .utrecht-button.openforms-form-help-button {
       display: inline-flex;
