@@ -23,6 +23,12 @@
     --of-summary-progress-padding-block-start: 0;
     --of-summary-progress-padding-block-end: 0;
 
+    --of-app-body-padding-block-start: 15px;
+    --of-app-padding-block-end: 15px;
+    --of-app-padding-inline-end: 15px;
+    --of-app-padding-inline-start: 15px;
+    --of-app-progress-indicator-margin-inline-end: calc(-1 * var(--of-app-padding-inline-end));
+    --of-app-progress-indicator-margin-inline-start: calc(-1 * var(--of-app-padding-inline-start));
     --of-app-language-switcher-padding-block-end: 0;
     --of-app-language-switcher-padding-block-start: 15px;
 
