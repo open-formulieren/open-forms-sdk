@@ -36,6 +36,26 @@
   @include bem.element('language-switcher') {
     grid-area: lang-switcher;
     display: flex;
+    padding-block-end: var(--of-app-language-switcher-padding-block-end);
+    padding-block-start: var(--of-app-language-switcher-padding-block-start);
+
+    // Deprecated - for backwards compatibility only
+    @include responsive.mobile-only {
+      padding-block-end: var(
+        --of-app-language-switcher-padding-block-end,
+        var(
+          --of-language-selection-in-app-mobile-padding-block-end,
+          var(--of-language-selection-in-app-padding-block-end)
+        )
+      );
+      padding-block-start: var(
+        --of-app-language-switcher-padding-block-start,
+        var(
+          --of-language-selection-in-app-mobile-padding-block-start,
+          var(--of-language-selection-in-app-padding-block-start)
+        )
+      );
+    }
   }
 
   @include bem.element('body') {
