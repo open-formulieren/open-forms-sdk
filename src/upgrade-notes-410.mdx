@@ -1,0 +1,112 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+
+<Meta title="Developers / Upgrade notes / 4.1.0" />
+
+# Upgrading to 4.1.x
+
+Open Forms 4.1 is backwards compatible with Open Forms 4.0. Themes should not break because of
+upgrades. However, it's recommended to deal with the deprecations as soon as possible to prevent
+future surprises when deprecated functionality gets removed in Open Forms 5.0.
+
+## Deprecated design tokens for mobile viewports
+
+In line with the preferred approach of NL Design System for responsive layouts, the design tokens
+that target mobile viewports are deprecated.
+
+The recommended pattern is to create a separate stylesheet with viewport-specific overrides of the
+"normal" design tokens, for example:
+
+```css
+/* The mobile breakpoint is at 768px */
+@media screen and (max-width: 767px) {
+  .my-org-theme {
+    --of-modal-padding-block-start: 20px;
+    --of-modal-padding-block-end: 20px;
+    --of-modal-padding-inline-start: 12px;
+    --of-modal-padding-inline-end: 12px;
+    --of-modal-header-margin-inline-end: 36px;
+    --of-modal-sheet-inline-size: 100dvw;
+
+    --of-help-callout-page-dialog-align-items: start;
+    --of-help-callout-page-dialog-flex-direction: column;
+    --of-help-callout-page-dialog-image-max-inline-size: 100%;
+    --of-help-callout-page-dialog-padding-block-end: 2em;
+    --of-help-callout-page-dialog-padding-block-start: 2em;
+    --of-help-callout-page-dialog-padding-inline-end: 2em;
+    --of-help-callout-page-dialog-padding-inline-start: 2em;
+
+    --of-step-help-dialog-image-align-self: center;
+
+    --of-summary-header-row-gap: 8px;
+    --of-summary-progress-padding-block-start: 0;
+    --of-summary-progress-padding-block-end: 0;
+
+    --of-app-body-padding-block-start: 15px;
+    --of-app-padding-block-end: 15px;
+    --of-app-padding-inline-end: 15px;
+    --of-app-padding-inline-start: 15px;
+    --of-app-progress-indicator-margin-inline-end: calc(-1 * var(--of-app-padding-inline-end));
+    --of-app-progress-indicator-margin-inline-start: calc(-1 * var(--of-app-padding-inline-start));
+    --of-app-progress-indicator-inset-block-start: 0;
+    --of-app-language-switcher-padding-block-end: 0;
+    --of-app-language-switcher-padding-block-start: 15px;
+  }
+}
+```
+
+Specific deprecations and replacement tokens are summarized below per component.
+
+### `openforms-summary`
+
+The summary component is used on the submission summary page where the end-user confirms the form
+submission.
+
+- `--of-summary-step-name-header-mobile-row-gap` is replaced with `--of-summary-header-row-gap`
+
+Steps to take to be ready for 5.0:
+
+1. Explicitly define the new token in the mobile-specific stylesheet, set to the value of the old
+   token.
+2. Delete the old token.
+
+### `openforms-summary-progress`
+
+This component is used when a short summary (like "step 1 out of 4") is displayed on a form step.
+
+- `--of-summary-progress-mobile-padding-block-end` is replaced with
+  `--of-summary-progress-padding-block-end`
+- `--of-summary-progress-mobile-padding-block-start` is replaced with
+  `--of-summary-progress-padding-block-start`
+
+Steps to take to be ready for 5.0:
+
+1. Explicitly define the new tokens in the mobile-specific stylesheet, set to the value of the old
+   tokens.
+2. Delete the old tokens.
+
+### `openforms-app`
+
+The `openforms-app` component is the skeleton for the form page. It arranges the layout of the step
+body, progress indicator and language switcher.
+
+- `--of-app-mobile-grid-row-gap` is replaced with `--of-app-grid-row-gap`
+- `--of-app-mobile-padding-block-end` is replaced with `--of-app-padding-block-end`
+- `--of-app-mobile-padding-block-start` is replaced with `--of-app-padding-block-start`
+- `--of-app-mobile-padding-inline-end` is replaced with `--of-app-padding-inline-end`
+- `--of-app-mobile-padding-inline-start` is replaced with `--of-app-padding-inline-start`
+- `--of-language-selection-in-app-mobile-padding-block-end` is replaced with
+  `--of-language-selection-in-app-padding-block-end`
+- `--of-language-selection-in-app-mobile-padding-block-start` is replaced with
+  `--of-language-selection-in-app-padding-block-start`
+- `--of-app-body-mobile-padding-block-end` is replaced with `--of-app-body-padding-block-end`
+- `--of-app-body-mobile-padding-block-start` is replaced with `--of-app-body-padding-block-start`
+- `--of-app-progress-indicator-mobile-margin-inline-end` is replaced with
+  `--of-app-progress-indicator-margin-inline-end`
+- `--of-app-progress-indicator-mobile-margin-inline-start` is replaced with
+  `--of-app-progress-indicator-margin-inline-start`
+
+Steps to take to be ready for 5.0:
+
+1. Explicitly define the new tokens in the mobile-specific stylesheet, set to the value of the old
+   tokens.
+2. Delete the old tokens.
