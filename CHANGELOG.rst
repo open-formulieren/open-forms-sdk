@@ -2,6 +2,34 @@
 SDK Changelog
 =============
 
+4.0.6 (2026-12-22)
+==================
+
+Bugfix release.
+
+* Upgraded ``@open-formulieren/formio-renderer`` to the 2.0.9 release, fixing:
+
+  - Fixed content component inline-styles being ignored.
+
+* [#6936] Fixed form step navigation being enabled while waiting for logic evaluation.
+* Updated dependencies to their latest security fixes.
+
+  - DOMPurify
+
+3.5.12 (2026-12-22)
+===================
+
+Bugfix release.
+
+* Upgraded ``@open-formulieren/formio-renderer`` to the 1.8.10 release, fixing:
+
+  - Fixed content component inline-styles being ignored.
+
+* [#6936] Fixed form step navigation being enabled while waiting for logic evaluation.
+* Updated dependencies to their latest security fixes.
+
+  - DOMPurify
+
 4.1.0-alpha.3 (2026-12-04)
 ==========================
 
