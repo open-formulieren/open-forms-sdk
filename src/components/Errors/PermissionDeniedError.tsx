@@ -33,7 +33,7 @@ const PermissionDeniedError: React.FC<PermissionDeniedErrorProps> = ({error, use
 
       <Link to="/">
         <FormattedMessage
-          description="return to form start link after 403"
+          description="return to form start link"
           defaultMessage="Back to form start"
         />
       </Link>

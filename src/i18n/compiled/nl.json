@@ -1758,6 +1758,12 @@
       "value": "Je huidige locatie kan niet bepaald worden"
     }
   ],
+  "OkijAf": [
+    {
+      "type": 0,
+      "value": "This step is not applicable, so it cannot be filled in."
+    }
+  ],
   "Op4orj": [
     {
       "type": 0,
@@ -2646,12 +2652,6 @@
     {
       "type": 0,
       "value": " zijn."
-    }
-  ],
-  "dFTtOX": [
-    {
-      "type": 0,
-      "value": "Terug naar begin"
     }
   ],
   "dNGw+S": [
@@ -3912,6 +3912,12 @@
     {
       "type": 0,
       "value": "Partner verwijderen"
+    }
+  ],
+  "yf/OJV": [
+    {
+      "type": 0,
+      "value": "Terug naar begin"
     }
   ],
   "yjCrXX": [

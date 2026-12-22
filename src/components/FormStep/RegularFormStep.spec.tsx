@@ -135,7 +135,7 @@ test('form field value assignment through logic resets validation errors', async
       buildSubmission({
         steps: [
           {
-            id: '6ca342af-86c7-451c-a19f-65050b2eee5c',
+            id: '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
             name: 'Step 1',
             url: `${BASE_URL}submissions/458b29ae-5baa-4132-a0d7-8c7071b8152a/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
             formStep: `${BASE_URL}forms/mock/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
@@ -187,7 +187,7 @@ test('form field value assignment from backend logic resets validation errors', 
   const submission = buildSubmission({
     steps: [
       {
-        id: '6ca342af-86c7-451c-a19f-65050b2eee5c',
+        id: '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
         name: 'Step 1',
         url: `${BASE_URL}submissions/458b29ae-5baa-4132-a0d7-8c7071b8152a/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
         formStep: `${BASE_URL}forms/mock/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
@@ -279,7 +279,7 @@ test('Disable next button while waiting for backend logic evaluation', async () 
   const submission = buildSubmission({
     steps: [
       {
-        id: '6ca342af-86c7-451c-a19f-65050b2eee5c',
+        id: '9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5',
         name: 'Step 1',
         url: `${BASE_URL}submissions/458b29ae-5baa-4132-a0d7-8c7071b8152a/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
         formStep: `${BASE_URL}forms/mock/steps/9e6eb3c5-e5a4-4abf-b64a-73d3243f2bf5`,
