@@ -163,10 +163,15 @@ describe('Create appointment status checking', () => {
     await expect.element(screen.getByRole('heading', {name: 'Check and confirm'})).toBeVisible();
     await expect.element(screen.getByText('Computer says no.')).toBeVisible();
 
+    // The heading and error message are rendered outside of the summary form, which is
+    // only displayed once the products/locations/contact details fields are (re-)loaded.
+    // Wait for the form to be rendered, otherwise there are no checkboxes to click yet.
+    const privacyCheckbox = screen.getByRole('checkbox');
+    await expect.element(privacyCheckbox).toBeVisible();
+    await expect.element(privacyCheckbox).not.toBeChecked();
+
     // submitting again causes error message to vanish
-    for (const checkbox of screen.getByRole('checkbox').all()) {
-      await checkbox.click();
-    }
+    await privacyCheckbox.click();
 
     const submitButton2 = screen.getByRole('button', {name: 'Confirm'});
     await expect.element(submitButton2).not.toHaveAttribute('aria-disabled', 'true');
