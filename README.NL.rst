@@ -2,7 +2,7 @@
 Open Formulieren SDK
 ====================
 
-:Version: 3.5.11
+:Version: 3.5.12
 :Source: https://github.com/open-formulieren/open-forms-sdk
 :Keywords: e-Formulieren, Common Ground, FormIO, API
 
