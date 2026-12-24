@@ -1,7 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
 
-import Body from '@/components/Body';
-
 import AppDisplay from './AppDisplay';
 
 export default {
@@ -18,9 +16,11 @@ const SpacedDiv: React.FC<React.PropsWithChildren> = ({children}) => (
   <div
     style={{
       background: 'white',
-      margin: '.5em',
       padding: '1em',
-      width: '100%',
+      inlineSize: '100%',
+      border: 'solid 1px #999',
+      boxSizing: 'border-box',
+      textAlign: 'center',
     }}
   >
     {children}
@@ -31,22 +31,15 @@ export const Default: Story = {
   render: ({appDebug}) => (
     <AppDisplay
       languageSwitcher={
-        <div style={{marginLeft: 'auto', marginRight: 'auto'}}>
-          <Body>{'<Language switcher>'}</Body>
+        <div
+          style={{border: 'solid 1px #999', display: 'flex', justifyContent: 'center', flexGrow: 1}}
+        >
+          {'<Language switcher>'}
         </div>
       }
-      appDebug={
-        appDebug ? (
-          <SpacedDiv>
-            {' '}
-            <Body>{'<App debug>'}</Body>{' '}
-          </SpacedDiv>
-        ) : null
-      }
+      appDebug={appDebug && <SpacedDiv>{'<App debug>'}</SpacedDiv>}
     >
-      <SpacedDiv>
-        <Body>{'<Router>'}</Body>
-      </SpacedDiv>
+      <SpacedDiv>{'<Router>'}</SpacedDiv>
     </AppDisplay>
   ),
   args: {

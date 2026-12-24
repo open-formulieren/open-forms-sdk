@@ -31,12 +31,11 @@
   // When there's no progress indicator, stretch the main content
   // over both containers.
   @include bem.modifier('no-progress-indicator') {
-    @include bem.element('body') {
-      grid-row-start: body;
-      grid-row-end: progress-indicator;
-      grid-column-start: body;
-      grid-column-end: progress-indicator;
-    }
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'lang-switcher'
+      'body'
+      'debug';
   }
 
   @include bem.element('language-switcher') {
