@@ -43,7 +43,6 @@ const AppDisplay: React.FC<AppDisplayProps> = ({
   <div
     className={clsx('openforms-app', {
       'openforms-app--no-progress-indicator': !progressIndicator,
-      'openforms-app--no-language-switcher': !languageSwitcher,
     })}
   >
     {languageSwitcher && <div className="openforms-app__language-switcher">{languageSwitcher}</div>}
