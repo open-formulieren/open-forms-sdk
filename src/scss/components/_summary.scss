@@ -21,6 +21,7 @@
     align-items: center;
     justify-content: space-between;
     column-gap: var(--of-summary-header-column-gap);
+    row-gap: var(--of-summary-header-row-gap, var(--of-summary-step-name-header-mobile-row-gap));
 
     padding-block-end: var(--of-summary-header-padding-block-end);
 
@@ -44,7 +45,6 @@
   @include responsive.mobile-only {
     @include bem.element('header') {
       flex-wrap: wrap;
-      row-gap: var(--of-summary-step-name-header-mobile-row-gap);
     }
   }
 

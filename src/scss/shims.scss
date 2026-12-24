@@ -1,3 +1,4 @@
+@use '@bbt/bem';
 @use '@open-formulieren/formio-renderer/scss/responsive';
 
 :root {
@@ -23,5 +24,78 @@
     --of-card-padding-block-start: 15px;
     --of-card-padding-inline-end: 15px;
     --of-card-padding-inline-start: 15px;
+  }
+
+  // Remove in Open Forms 5.0
+  .openforms-summary-progress {
+    padding-block-start: var(
+      --of-summary-progress-mobile-padding-block-start,
+      var(--of-summary-progress-padding-block-start, 0px)
+    );
+    padding-block-end: var(
+      --of-summary-progress-mobile-padding-block-end,
+      var(--of-summary-progress-padding-block-end)
+    );
+  }
+
+  // Remove in Open Forms 5.0
+  .openforms-app {
+    grid-row-gap: var(--of-app-mobile-grid-row-gap, var(--of-app-grid-row-gap, 0));
+
+    padding-block-end: var(
+      --of-app-mobile-padding-block-end,
+      var(--of-app-padding-block-end, 15px)
+    );
+    padding-block-start: var(
+      --of-app-mobile-padding-block-start,
+      var(--of-app-padding-block-start, 0)
+    );
+    padding-inline-end: var(
+      --of-app-mobile-padding-inline-end,
+      var(--of-app-padding-inline-end, 15px)
+    );
+    padding-inline-start: var(
+      --of-app-mobile-padding-inline-start,
+      var(--of-app-padding-inline-start, 15px)
+    );
+
+    @include bem.element('language-switcher') {
+      padding-block-end: var(
+        --of-app-language-switcher-padding-block-end,
+        var(
+          --of-language-selection-in-app-mobile-padding-block-end,
+          var(--of-language-selection-in-app-padding-block-end)
+        )
+      );
+      padding-block-start: var(
+        --of-app-language-switcher-padding-block-start,
+        var(
+          --of-language-selection-in-app-mobile-padding-block-start,
+          var(--of-language-selection-in-app-padding-block-start)
+        )
+      );
+    }
+
+    @include bem.element('body') {
+      padding-block-end: var(
+        --of-app-body-mobile-padding-block-end,
+        var(--of-app-body-padding-block-end, 0)
+      );
+      padding-block-start: var(
+        --of-app-body-mobile-padding-block-start,
+        var(--of-app-body-padding-block-start, 15px)
+      );
+    }
+
+    @include bem.element('progress-indicator') {
+      margin-inline-end: var(
+        --of-app-progress-indicator-mobile-margin-inline-end,
+        var(--of-app-progress-indicator-margin-inline-end, -15px)
+      );
+      margin-inline-start: var(
+        --of-app-progress-indicator-mobile-margin-inline-start,
+        var(--of-app-progress-indicator-margin-inline-start, -15px)
+      );
+    }
   }
 }
