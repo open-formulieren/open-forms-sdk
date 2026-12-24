@@ -65,21 +65,6 @@ const preview: Preview = {
       },
     },
     reactIntl,
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: [
-          'Introduction',
-          'Playground',
-          'Developers',
-          'Pure React components',
-          'Composites',
-          'Form.io components',
-          ['Docs', 'Vanilla', ['Docs'], 'Custom', ['Docs']],
-          'Private API',
-        ],
-      },
-    },
     chromatic: {
       // Here we specify the viewports of which we want snapshots in Chromatic
       modes: {

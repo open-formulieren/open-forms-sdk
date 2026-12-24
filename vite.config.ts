@@ -220,7 +220,6 @@ export default defineConfig(({mode}) => {
           ],
           test: {
             name: 'storybook',
-            setupFiles: ['./vitest-storybook.setup.ts'],
           },
         },
       ],

@@ -24,6 +24,21 @@ const config: StorybookConfig = {
   },
   staticDirs: ['../src/img/', '../public'],
   docs: {},
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Introduction',
+        'Playground',
+        'Developers',
+        'Pure React components',
+        'Composites',
+        'Form.io components',
+        ['Docs', 'Vanilla', ['Docs'], 'Custom', ['Docs']],
+        'Private API',
+      ],
+    },
+  ],
 };
 
 export default config;
