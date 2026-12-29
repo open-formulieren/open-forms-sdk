@@ -51,6 +51,9 @@ The recommended pattern is to create a separate stylesheet with viewport-specifi
     --of-app-progress-indicator-inset-block-start: 0;
     --of-app-language-switcher-padding-block-end: 0;
     --of-app-language-switcher-padding-block-start: 15px;
+
+    --of-utrecht-data-list-item-display: block;
+    --utrecht-data-list-item-key-font-weight: 700;
   }
 }
 ```
@@ -63,12 +66,15 @@ The summary component is used on the submission summary page where the end-user 
 submission.
 
 - `--of-summary-step-name-header-mobile-row-gap` is replaced with `--of-summary-header-row-gap`
+- `--of-utrecht-data-list-laptop-display` is replaced with `--of-utrecht-data-list-item-display`
+- `--of-utrecht-data-list-item-key-laptop-font-weight` is replaced with
+  `--utrecht-data-list-item-key-font-weight` (standard token)
 
 Steps to take to be ready for 5.0:
 
-1. Explicitly define the new token in the mobile-specific stylesheet, set to the value of the old
-   token.
-2. Delete the old token.
+1. Explicitly define the new tokens in the mobile-specific stylesheet, set to the value of the old
+   tokens.
+2. Delete the old tokens.
 
 ### `openforms-summary-progress`
 
