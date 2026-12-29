@@ -66,6 +66,13 @@
       // This will break long words, but will respect any soft hyphens
       word-break: normal;
       flex-basis: 50%;
+
+      // Use the summary value color for list labels and their dash markers.
+      .openforms-list__item,
+      .openforms-list__item::before,
+      .openforms-list__item .openforms-body {
+        color: inherit;
+      }
     }
 
     // TODO: phase out these design tokens tied to breakpoints

@@ -1,5 +1,6 @@
 import type {CustomerProfileComponentSchema} from '@open-formulieren/types';
 import type {Meta, StoryObj} from '@storybook/react-vite';
+import {type CSSProperties, createElement} from 'react';
 import {withRouter} from 'storybook-addon-remix-react-router';
 import {expect, within} from 'storybook/test';
 
@@ -51,6 +52,48 @@ export const Default: Story = {
     await step('Clickable link to edit step data', () => {
       expect(canvas.getByRole('link', {name: 'Edit'})).toBeVisible();
     });
+  },
+};
+
+export const ThemedSelectboxes: Story = {
+  decorators: [
+    Story =>
+      createElement(
+        'div',
+        {style: {'--utrecht-data-list-item-value-color': 'rgb(28, 92, 164)'} as CSSProperties},
+        createElement(Story)
+      ),
+  ],
+  args: {
+    data: [
+      {
+        name: 'Travel modes',
+        value: {bicycle: true, walking: true},
+        component: {
+          id: 'travel-modes',
+          type: 'selectboxes',
+          key: 'travelModes',
+          label: 'Travel modes',
+          openForms: {dataSrc: 'manual'},
+          values: [
+            {label: 'Bicycle', value: 'bicycle'},
+            {label: 'Walking', value: 'walking'},
+          ],
+        },
+      },
+    ],
+  },
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement);
+    const valueColor = 'rgb(28, 92, 164)';
+
+    await expect(canvas.getByText('Bicycle')).toHaveStyle({color: valueColor});
+    await expect(canvas.getByText('Walking')).toHaveStyle({color: valueColor});
+    const items = canvas.getAllByRole('listitem');
+    await expect(items).toHaveLength(2);
+    for (const item of items) {
+      await expect(getComputedStyle(item, '::before').color).toBe(valueColor);
+    }
   },
 };
 
