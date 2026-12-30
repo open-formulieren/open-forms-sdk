@@ -38,6 +38,7 @@
     );
 
     @include bem.element('item') {
+      display: var(--of-utrecht-data-list-item-display, block);
       gap: var(--of-utrecht-data-list-item-gap, 8px);
 
       // Styling modifications for specific component types
@@ -68,15 +69,28 @@
       flex-basis: 50%;
     }
 
-    // TODO: phase out these design tokens tied to breakpoints
+    // DEPRECATED - remove in OF 5.0
     @media screen and (min-width: 992px) {
       @include bem.element('item') {
-        display: var(--of-utrecht-data-list-laptop-display, block);
+        display: var(
+          --of-utrecht-data-list-laptop-display,
+          var(--of-utrecht-data-list-item-display, block)
+        );
       }
 
       @include bem.element('item-key') {
-        font-weight: var(--of-utrecht-data-list-item-key-laptop-font-weight, 700);
+        font-weight: var(
+          --of-utrecht-data-list-item-key-laptop-font-weight,
+          var(--utrecht-data-list-item-key-font-weight, 700)
+        );
       }
     }
+  }
+
+  @at-root .openforms-editgrid__item .utrecht-data-list {
+    --utrecht-data-list-item-key-font-weight: var(
+      --of-editgrid-utrecht-data-list-item-key-font-weight,
+      700
+    );
   }
 }

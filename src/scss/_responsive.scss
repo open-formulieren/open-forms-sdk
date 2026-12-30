@@ -32,6 +32,9 @@
     --of-app-language-switcher-padding-block-end: 0;
     --of-app-language-switcher-padding-block-start: 15px;
 
+    --of-utrecht-data-list-item-display: block;
+    --utrecht-data-list-item-key-font-weight: 700;
+
     // don't full-width the help button on mobile (styles defined in renderer)
     .openforms-step-topnav .utrecht-button.openforms-form-help-button {
       display: inline-flex;
